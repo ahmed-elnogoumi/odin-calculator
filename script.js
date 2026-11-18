@@ -1,3 +1,8 @@
+// Setting up variables
+let numberA;
+let numberB;
+let operator;
+
 // Calculator functionality
 function add(a, b) {
     return a + b;
