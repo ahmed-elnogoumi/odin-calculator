@@ -58,7 +58,12 @@ numbers.forEach((element) => {
        3a. If operator variable is empty, add number from number field to NumberA and add operator to the operator variable
        3b. If operator variable is not empty (this is assuming it's clicked again...) then push the number from the number field to NumberB and calculate using A, B and the Operator... push the operator used into a payload variable and then once the calculation is done, hold onto the payload variable
 
+    How to run equality? [TO-DO]
+    [PRELIMINARY LOGIC]
+    1. If A and Operator are filled... operate on A, use the operator and payload the numberfield into the operator as number B
+    2. Put it back into the numberfield... reinitialize everything...
+    
     To solve...
     1. How do I fully reinitialize the calculator?
-    2. When can I use the equal key instead of only pushing variables?
+    2. When can I use the equal key instead of only pushing variables? / How does the equal key "know" when it can calculate things?
 */
