@@ -52,8 +52,8 @@ numbers.forEach((element) => {
 
 /*
     How to run operations
-    1. On clicking operator key
-    2. If numberfield has nothing... don't change operator variable
+    1. On clicking operator key (x)
+    2. If numberfield has nothing... don't change operator variable (x)
     3. If the numberfield has something?
        3a. If operator variable is empty, add number from number field to NumberA and add operator to the operator variable
        3b. If operator variable is not empty (this is assuming it's clicked again...) then push the number from the number field to NumberB and calculate using A, B and the Operator... push the operator used into a payload variable and then once the calculation is done, hold onto the payload variable
@@ -68,9 +68,28 @@ numbers.forEach((element) => {
     2. When can I use the equal key instead of only pushing variables? / How does the equal key "know" when it can calculate things?
 */
 
+//TODO: Figure out the bug where numbers add on after a calculation is done
 var operationKeys = document.querySelectorAll(".operator")
 operationKeys.forEach((element) => {
-    element.addEventListener("click", (e) => console.log(element.textContent));
+element.addEventListener("click", (e) => {
+     if (numberField.textContent !== "") {
+            if (numberA === undefined) {
+                numberA = parseFloat(numberField.textContent);
+                numberField.textContent = "";
+                operator = element.textContent;
+                console.log(numberA, operator);
+            } else if (numberA !== undefined) {
+                numberB = parseFloat(numberField.textContent);
+                numberField.textContent = "";
+                numberField.textContent = operate(numberA, numberB, operator);
+                numberA = undefined;
+                numberB = undefined;
+            } 
+        }
+    }
+);
+
+   
 })
 
 var equalKey = document.querySelector("#equal");
