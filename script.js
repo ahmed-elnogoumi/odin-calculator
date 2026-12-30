@@ -62,8 +62,16 @@ numbers.forEach((element) => {
     [PRELIMINARY LOGIC]
     1. If A and Operator are filled... operate on A, use the operator and payload the numberfield into the operator as number B
     2. Put it back into the numberfield... reinitialize everything...
-    
+
     To solve...
     1. How do I fully reinitialize the calculator?
     2. When can I use the equal key instead of only pushing variables? / How does the equal key "know" when it can calculate things?
 */
+
+var operationKeys = document.querySelectorAll(".operator")
+operationKeys.forEach((element) => {
+    element.addEventListener("click", (e) => console.log(element.textContent));
+})
+
+var equalKey = document.querySelector("#equal");
+equalKey.addEventListener("click", (e) => console.log(equalKey.textContent));
